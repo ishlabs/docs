@@ -278,9 +278,10 @@ it, only when creating. `use_of_words`: ``own_words`` (quote them) or
 existing person, and with own_words (a brief for new people needs none); why the
 USER may share it (``agreed``, ``public``, ``work``, ``own``, ``remembered`` for a
 person); ask, never assume. `includes_others`: other people are in it. `import_id`:
-resume a hand-in (reads only). `wait`: block until read (``timeout`` seconds, default
-240); on elapse ``next_action`` resumes. `idempotency_key`: only to retry a failed
-hand-in.
+resume a hand-in (reads only). `wait`: block until read (``timeout`` seconds from the
+call, default 50, under a 60 s client cut); on elapse ``import_id`` and
+``next_action`` resume it: follow that, never re-send. `idempotency_key`: only to
+retry a failed hand-in.
 
 Afterwards ``person_review(import_id)`` shows what changed and answers, edits, leaves
 out or undoes; on a real person those are the user's, in the app.
@@ -350,7 +351,7 @@ Default: `false`.
 Default: `true`.
 </ParamField>
 <ParamField body="timeout" type="number">
-Default: `240.0`.
+Default: `50.0`.
 </ParamField>
 <ParamField body="idempotency_key" type="string">
 &nbsp;
