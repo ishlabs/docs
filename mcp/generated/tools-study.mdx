@@ -32,15 +32,15 @@ version).
   (video/audio), `title`, `mime_type`, `feed_preview` (not audio).
   Video/audio: `stimulus_mode="reference"` sends no media bytes and needs
   `stimulus_reference` (the work) + `stimulus_duration_seconds`.
-- ``text``: `content_md` - markdown body (inline, or ``@file.md``), the
-  canonical truth. `content_text` is a legacy markdown alias; `content_html`
-  (inline, or ``@file.html``) is the paste-exact branded-email carrier.
-  Markdown OR html, not both. Optional `sender_name` / `sender_email`,
-  `featured_image_url`, `segmentation`, `content_config`, `title`,
-  `feed_preview`. Parts: heading_based, or block ids from ``content_blocks``.
+- ``text``: `content_md` - markdown body, the canonical truth.
+  `content_text` is a legacy markdown alias; `content_html` is the
+  paste-exact branded-email carrier. Markdown OR html, not both. Optional
+  `sender_name` / `sender_email`, `featured_image_url`, `segmentation`,
+  `content_config`, `title`, `feed_preview`, `device` + `device_mobile_share`
+  (below). Parts: heading_based, or block ids from ``content_blocks``.
 - ``image``: `image_urls` (non-empty; local paths and/or hosted URLs).
   Optional `copy_content`, `segmentation`, `content_config`, `title`,
-  `feed_preview`.
+  `feed_preview`, `device` (below).
 - ``chat`` (optional `max_turns`, `early_termination`), two mutually-exclusive
   sub-modes: `chatbot_endpoint_id` (a saved endpoint) OR an inline `endpoint`
   dict for ``external_chatbot``; or `chat_pair=ChatPairConfig(...)` for
@@ -72,13 +72,17 @@ a legacy alias and is itself treated as markdown. ``content_html`` authors
 paste-exact branded email as the ADR-0015 ``format:html`` carrier - rendered
 source-faithful, re-sanitized server-side. On a study created with
 ``content_type="email"``, ``title`` is the Subject: line and ``sender_name``
-/ ``sender_email`` the sender participants see.
+/ ``sender_email`` the sender participants see, and ``device`` the screen they
+read it on: "mobile", "desktop" or "mix" (``device_mobile_share``, the phone
+share, default 0.70). An email with no device is refused when it runs.
 
 **Social posts.** A LinkedIn / X / Instagram / Facebook / TikTok / YouTube post is an
 ``image`` or ``video`` iteration with ``copy_content=&#123;"text": &lt;post text>,
-"social_platform": "linkedin", "social_device": "desktop"}`` (device optional,
-default mobile) on a study created with
+"social_platform": "linkedin"}`` on a study created with
 ``content_type="social_post"``: participants meet it in that platform's feed.
+Its device is the top-level ``device``: "mobile" (default), "desktop" or
+"mix" (one per participant); desktop and mix only on facebook, linkedin, x,
+youtube.
 A ``text`` iteration has no feed, and a caption-only social post is not
 supported yet. ``study_launch(social_platform=..., caption=...)`` does all of
 this in one call.
@@ -309,9 +313,6 @@ Whether the copy is shown before or after the media. Default: `"after"`.
 <ParamField body="social_platform" type="&quot;instagram&quot; | &quot;tiktok&quot; | &quot;facebook&quot; | &quot;linkedin&quot; | &quot;x&quot; | &quot;youtube&quot;">
 Optional social-platform skin for the rendered post.
 </ParamField>
-<ParamField body="social_device" type="&quot;mobile&quot; | &quot;desktop&quot; | &quot;mix&quot;">
-Feed device; mix = one per participant; None = mobile.
-</ParamField>
 </Expandable>
 </ParamField>
 <ParamField body="stimulus_mode" type="&quot;bytes&quot; | &quot;reference&quot;">
@@ -340,6 +341,12 @@ Feed-teaser card for the pre-view gate (video/text/image/document).
 &nbsp;
 </ParamField>
 </Expandable>
+</ParamField>
+<ParamField body="device" type="&quot;mobile&quot; | &quot;desktop&quot; | &quot;mix&quot;">
+&nbsp;
+</ParamField>
+<ParamField body="device_mobile_share" type="number">
+&nbsp;
 </ParamField>
 <ParamField body="endpoint" type="object">
 &nbsp;
@@ -1620,6 +1627,9 @@ modality:
   content_url, title, segmentation, ...}``
 - image - ``&#123;type: "image", image_urls, title, ...}``
 - text - ``&#123;type: "text", content_md, title, segmentation, ...}``
+
+A post's or an email's device is the top-level ``device`` (and an email
+mix's ``device_mobile_share``), as in ``study_add_iteration``.
 - chat - ``&#123;type: "chat", endpoint, chatbot_endpoint_id, max_turns, ...}``
 
 **Text bodies are validated (ADR-0015).** A new body is markdown

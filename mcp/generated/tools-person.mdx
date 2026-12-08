@@ -273,15 +273,14 @@ files in order, each one of ``text``, ``path`` (a ``data:`` or ``http(s)://`` UR
 a path on the MCP host), ``inline_base64`` or ``attachment_id``. `source_upload_ids`:
 files already uploaded with ``source_upload``. `count`: how many to create, 1 to 10;
 omit to let ish decide. `who`: ``made_up`` or ``real_person``, only as the user said
-it, only when creating. `use_of_words`: ``own_words`` (quote them) or
-``inspiration``. `rights_basis`: required with any file, with anything added to an
-existing person, and with own_words (a brief for new people needs none); why the
-USER may share it (``agreed``, ``public``, ``work``, ``own``, ``remembered`` for a
-person); ask, never assume. `includes_others`: other people are in it. `import_id`:
-resume a hand-in (reads only). `wait`: block until read (``timeout`` seconds from the
-call, default 50, under a 60 s client cut); on elapse ``import_id`` and
-``next_action`` resume it: follow that, never re-send. `idempotency_key`: only to
-retry a failed hand-in.
+it, only when creating; a made-up person speaks in the material's own words.
+`rights_basis`: required with any file and with anything added to an existing
+person (a brief for new people needs none); why the USER may share it (``agreed``,
+``public``, ``work``, ``own``, ``remembered`` for a person); ask, never assume.
+`includes_others`: other people are in it. `import_id`: resume a hand-in (reads
+only). `wait`: block until read (``timeout`` seconds from the call, default 50,
+under a 60 s client cut); on elapse ``import_id`` and ``next_action`` resume it:
+follow that, never re-send. `idempotency_key`: only to retry a failed hand-in.
 
 Afterwards ``person_review(import_id)`` shows what changed and answers, edits, leaves
 out or undoes; on a real person those are the user's, in the app.
@@ -333,9 +332,6 @@ UUID or short alias (e.g. 'w-6ec', 'p-abc', 'pt-072')
 &nbsp;
 </ParamField>
 <ParamField body="who" type="&quot;made_up&quot; | &quot;real_person&quot;">
-&nbsp;
-</ParamField>
-<ParamField body="use_of_words" type="&quot;own_words&quot; | &quot;inspiration&quot;">
 &nbsp;
 </ParamField>
 <ParamField body="rights_basis" type="&quot;agreed&quot; | &quot;public&quot; | &quot;work&quot; | &quot;own&quot; | &quot;remembered&quot;">
