@@ -20,14 +20,14 @@ Usage: `ish study create [options]`
 <ParamField path="--workspace <id>" type="string">Workspace ID</ParamField>
 <ParamField path="--name <name>" type="string">Study name Required.</ParamField>
 <ParamField path="--description <description>" type="string">Study description</ParamField>
-<ParamField path="--modality <modality>" type="string">Study modality (interactive, video, audio, text, image, document, chat)</ParamField>
+<ParamField path="--modality <modality>" type="string">Study modality (interactive, video, audio, text, image, document, chat, survey). A survey takes its questions from --questionnaire and no content flags</ParamField>
 <ParamField path="--content-type <type>" type="string">Content type (per-modality enum - see 'Content types by modality' below). Changes how --title is presented to participants (e.g. content-type email renders --title as the Subject: line). Not used for interactive / chat.</ParamField>
 <ParamField path="--assignment <name:instructions>" type="string">Assignment as 'Name:Instructions' (repeatable) Default: [].</ParamField>
 <ParamField path="--assignments-file <path>" type="string">JSON file with assignments array</ParamField>
 <ParamField path="--assignments <json>" type="string">Inline JSON array of assignments (escape hatch)</ParamField>
 <ParamField path="--question <text>" type="string">Add a text question to the questionnaire (repeatable; type=text, timing=after) Default: [].</ParamField>
 <ParamField path="--evaluation-dimension <dimension>" type="string">Conversion-intent dimension to measure: purchase_intent, signup_intent, subscribe_intent (comma-separated or repeatable). Each auto-adds its end-of-session question ('Would you buy / sign up for / subscribe to this?') and the results report that intent as a distribution + mean. Default: [].</ParamField>
-<ParamField path="--questionnaire <json|@file|path>" type="string">Questionnaire as inline JSON array, @file, or a JSON file path - supports text, slider, likert, single-choice, multiple-choice, number; timing=before|after</ParamField>
+<ParamField path="--questionnaire <json|@file|path>" type="string">Questionnaire as inline JSON array, @file, or a JSON file path - supports text, slider, likert, single-choice, multiple-choice, number; timing=before|after. With --modality survey: the survey's questions file (kinds choice, scale, number, text; - reads stdin; format: ish docs get-page concepts/survey)</ParamField>
 <ParamField path="--content-text <text>" type="string">Text content (treated as markdown → canonical content_doc), or @filepath to read from file. Creates iteration A inline (text modality only)</ParamField>
 <ParamField path="--content-md <md>" type="string">Markdown content, or @filepath to read from file. Parsed to the canonical content_doc block AST (ish.doc/1). Creates iteration A inline (text modality only). Mutually exclusive with --content-text.</ParamField>
 <ParamField path="--url <url>" type="string">URL to test. Creates iteration A inline (interactive modality only)</ParamField>

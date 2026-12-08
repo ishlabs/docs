@@ -22,7 +22,7 @@ Usage: `ish study run [id] [options]`
 ### Options
 <ParamField path="--workspace <id>" type="string">Workspace ID (defaults to the study's own workspace; refused when it names another)</ParamField>
 <ParamField path="--study <id>" type="string">Study ID</ParamField>
-<ParamField path="--iteration <id>" type="string">Iteration to run (defaults to latest on the study)</ParamField>
+<ParamField path="--iteration <id>" type="string">Iteration to run (defaults to latest on the study); on a survey also a label (A, B)</ParamField>
 <ParamField path="--person <ids>" type="string">Person IDs/aliases (comma-separated or repeatable) Default: [].</ParamField>
 <ParamField path="--sample <N>" type="string">Randomly sample N people from the matching pool (up to the cap the backend states for the study: a larger selection is refused, naming the cap, before anything is created, so for a larger cohort run again with other filters)</ParamField>
 <ParamField path="--all" type="boolean">Use every AI person matching the filters (workspace-wide if no filters set) (up to the cap the backend states for the study: a larger selection is refused, naming the cap, before anything is created, so narrow the filters, or run again with other filters for a larger cohort)</ParamField>
@@ -44,6 +44,7 @@ Usage: `ish study run [id] [options]`
 <ParamField path="--timeout <s>" type="string">Wait timeout in seconds (default 300; only with --wait)</ParamField>
 <ParamField path="--dispatch-timeout <s>" type="string">Per-POST timeout in seconds for the create-participants + dispatch calls (default 120). Bump if `study run` times out client-side after seeding participants but before dispatch - those participants exist server-side and are surfaced under `seeded_but_not_dispatched_*` in the error envelope so the agent can resume.</ParamField>
 <ParamField path="-y, --yes" type="boolean">Skip confirmation prompt</ParamField>
+<ParamField path="--dry-run" type="boolean">Survey studies: print how many would answer and the credit preview; start nothing</ParamField>
 <ParamField path="--local" type="boolean">Run simulation with local browser (Playwright) instead of remote</ParamField>
 <ParamField path="--headed" type="boolean">Show browser window (local mode only)</ParamField>
 <ParamField path="--slow-mo <ms>" type="string">Slow down actions by ms (local mode only)</ParamField>

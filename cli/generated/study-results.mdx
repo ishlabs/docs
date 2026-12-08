@@ -31,11 +31,14 @@ Usage: `ish study results <id> [options]`
 <ParamField path="--step <ref>" type="string">Filter `participant_assignments[].step_results[]` to a single step by step-id or name (substring). Pair with --include-evidence to also drop non-evidence interactions.</ParamField>
 <ParamField path="--sentiment <labels>" type="string">Filter to interactions whose sentiment.label is in the comma-separated list (case-insensitive; repeatable). Drops interactions whose sentiment is null. A participant is kept when at least one of their interactions matches, even if their aggregate session sentiment is null (e.g. failed runs with a pre-error matching interaction). Default: [].</ParamField>
 <ParamField path="--actor <actor>" type="string">Filter to interactions whose actor is `ai`, `human`, or `user` (case-insensitive).</ParamField>
-<ParamField path="--iteration <ref>" type="string">Restrict to a single iteration by UUID or label.</ParamField>
+<ParamField path="--iteration <ref>" type="string">Restrict to a single iteration by UUID, i- alias or label. On a survey: the iteration to read (default: the latest that has respondents).</ParamField>
 <ParamField path="--participant <ref>" type="string">Restrict to a single participant by UUID or `pt-…` alias.</ParamField>
 <ParamField path="--include-unmatched" type="boolean">When --frame is set, keep interactions with null frame_version_id under a synthetic `_unmatched` bucket instead of dropping them.</ParamField>
 <ParamField path="--include-evidence" type="boolean">When --step is set, also drop interactions not listed in any surviving step_results[].evidence_interaction_ids[].</ParamField>
-<ParamField path="--group-by <axis>" type="string">Project results into per-axis slices: iteration | frame | segment | turn | assignment | step. Mutually exclusive with --summary and --transcript.</ParamField>
+<ParamField path="--group-by <axis>" type="string">Project results into per-axis slices: iteration | frame | segment | turn | assignment | step. Mutually exclusive with --summary and --transcript. On a survey: a person attribute (gender, country, age, education_level, income_level, household, locale_type, employment_status or custom.&lt;field&gt;).</ParamField>
+<ParamField path="--view <view>" type="string">Survey studies: questions (per-question results with bases), table (one row per person) or all (default)</ParamField>
+<ParamField path="--filter <json|@file>" type="string">Survey studies: only people matching a rule tree, e.g. &#123;"op":"and","conditions":[&#123;"field":&#123;"source":"demographic","key":"country"&#125;,"operator":"eq","value":"SE"&#125;]&#125;</ParamField>
+<ParamField path="--export <file|->" type="string">Survey studies: write every respondent's answers and why as the server's CSV, byte for byte (- for stdout). Composes with --iteration and --filter</ParamField>
 
 ## Global flags
 
